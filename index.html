@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumir_JSON</title>
+</head>
+<body>
+    <h1>Portátil</h1>
+    <form>
+        <p><label for="marca">Marca: <input type="text" id="marca"></label></p>
+        <p><label for="modelo">Modelo: <input type="text" id="modelo"></label></p>
+        <p><label for="precio">Precio: <input type="number" id="precio"></label></p>
+        <p><label for="ram">RAM (GB): <input type="number" id="ram"></label></p>
+        <p><label for="ssd">SSD (GB): <input type="number" id="ssd"></label></p>
+        <p><label for="gaming">Gaming: <input type="checkbox" id="gaming"></label></p>
+
+        <p><label for="procesador">Procesador: <input type="text" id="procesador"></label></p>
+        <p><label for="grafica">Gráfica: <input type="text" id="grafica"></label></p>
+
+        <p><label for="puertos">Puertos: <input type="text" id="puertos"></label></p>
+    </form>
+
+    <script>
+        fetch("portatil.json")
+            .then(response => response.json())
+            .then(portatil => {
+                document.getElementById("marca").value = portatil.marca;
+                document.getElementById("modelo").value = portatil.modelo;
+                document.getElementById("precio").value = portatil.precio;
+                document.getElementById("ram").value = portatil.ramGB;
+                document.getElementById("ssd").value = portatil.ssdGB;
+
+                if (portatil.gaming) {
+                    document.getElementById("gaming").setAttribute("checked", "checked");
+                }
+
+                document.getElementById("procesador").value = portatil.componentes.procesador;
+                document.getElementById("grafica").value = portatil.componentes.grafica;
+
+                for (let i = 0; i < portatil.puertos.length; i++) {
+                    if (i === portatil.puertos.length - 1) {
+                        document.getElementById("puertos").value += portatil.puertos[i];
+                    } else {
+                        document.getElementById("puertos").value += portatil.puertos[i] + ", ";
+                    }
+                }
+            });
+    </script>
+</body>
+</html>

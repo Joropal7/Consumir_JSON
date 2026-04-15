@@ -1,0 +1,13 @@
+{
+  "marca": "Lenovo",
+  "modelo": "Legion 5",
+  "precio": 1199.99,
+  "ramGB": 16,
+  "ssdGB": 512,
+  "gaming": true,
+  "componentes": {
+    "procesador": "AMD Ryzen 7 5800H",
+    "grafica": "NVIDIA RTX 3060"
+  },
+  "puertos": ["USB-C", "HDMI", "USB 3.0", "Jack 3.5mm"]
+}
